@@ -29,8 +29,7 @@ export interface Project {
   team: string;
   year: string;
   stack: string[];
-  /** study : étude de cas à télécharger (PDF dans public/), facultatif */
-  links: { demo: string; github: string; study?: string };
+  links: { demo: string; github: string };
   /** Image/GIF de la fenêtre d'aperçu (vide = placeholder) */
   preview: string;
   /** Image de couverture du rapport (vide = placeholder) */

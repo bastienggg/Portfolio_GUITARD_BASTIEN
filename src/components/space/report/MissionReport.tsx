@@ -209,7 +209,6 @@ export function MissionReport({ index, active, go }: MissionReportProps) {
           <div className="acts">
             <LinkButton url={p.links.demo} label="Démo" primary offLabel="Démo bientôt" />
             <LinkButton url={p.links.github} label="GitHub" offLabel="Code privé" />
-            {p.links.study && <LinkButton url={p.links.study} label="Étude UX (PDF)" offLabel="" />}
           </div>
         </aside>
       </div>
