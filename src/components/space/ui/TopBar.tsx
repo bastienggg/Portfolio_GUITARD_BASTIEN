@@ -52,7 +52,7 @@ export function TopBar({ view, cur, musicOn, onToggleMusic, go }: TopBarProps) {
         <button
           className="sound"
           aria-pressed={musicOn}
-          aria-label={musicOn ? "Couper la musique" : "Activer la musique"}
+          aria-label={musicOn ? "Couper le son" : "Activer le son"}
           onClick={onToggleMusic}
         >
           <span className="eq" aria-hidden="true">

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function Confidentialite() {
   return (
     <article>
-      <p className="mono legal-status">&gt; doc_privacy · mis à jour le {profile.legalUpdated}</p>
       <h1>Confidentialité</h1>
+      <p className="legal-status">Mis à jour le {profile.legalUpdated}</p>
 
       <h2>Responsable du traitement</h2>
       <p>

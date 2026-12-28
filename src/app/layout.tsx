@@ -27,14 +27,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bastienguitard.fr"),
   title: {
     default:
-      "Bastien Guitard - Développeur Full-Stack & Créatif | Portfolio 3D",
+      "Bastien Guitard - Développeur & UX designer | Portfolio 3D",
     template: "%s | Bastien Guitard",
   },
   description:
-    "Portfolio interactif 3D de Bastien Guitard, développeur full-stack passionné par les expériences web immersives. Étudiant BUT MMI, spécialisé en React, Next.js, Three.js, Node.js et développement créatif.",
+    "Portfolio interactif 3D de Bastien Guitard, développeur et UX designer passionné par les expériences web immersives. Étudiant BUT MMI, spécialisé en React, Next.js, Three.js, Node.js et UX design.",
   keywords: [
     "Bastien Guitard",
-    "développeur full-stack",
+    "développeur",
+    "UX designer",
     "portfolio 3D",
     "React",
     "Next.js",
@@ -43,12 +44,12 @@ export const metadata: Metadata = {
     "Node.js",
     "développement web",
     "BUT MMI",
-    "développeur créatif",
+    "UX design",
     "WebGL",
     "expérience interactive",
     "système solaire 3D",
-    "Dot TXT",
-    "Let Him Quizz",
+    "Polictic’s",
+    "Trois Fois Rien",
   ],
   authors: [{ name: "Bastien Guitard", url: "https://bastienguitard.fr" }],
   creator: "Bastien Guitard",
@@ -60,9 +61,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     url: "https://bastienguitard.fr",
-    title: "Bastien Guitard - Développeur Full-Stack & Créatif | Portfolio 3D",
+    title: "Bastien Guitard - Développeur & UX designer | Portfolio 3D",
     description:
-      "Explorez mon univers de développeur full-stack à travers un portfolio 3D interactif. Découvrez mes projets web innovants : Dot TXT, Let Him Quizz et plus encore.",
+      "Explorez mon univers de développeur et UX designer à travers un portfolio 3D interactif. Découvrez mes projets web innovants : Polictic’s, Trois Fois Rien et plus encore.",
     siteName: "Bastien Guitard - Portfolio",
     images: [
       {
@@ -75,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bastien Guitard - Développeur Full-Stack & Créatif",
+    title: "Bastien Guitard - Développeur & UX designer",
     description:
       "Portfolio 3D interactif avec système solaire. Découvrez mes projets web innovants.",
     images: ["/og-image.png"],
@@ -109,7 +110,7 @@ export default function RootLayout({
     name: profile.name,
     jobTitle: profile.role,
     description:
-      "Développeur full-stack et créatif, étudiant en 3ème année BUT MMI",
+      "Développeur et UX designer, étudiant en 3ème année BUT MMI",
     url: profile.url,
     sameAs: [profile.github, profile.linkedin],
     knowsAbout: [
@@ -120,7 +121,7 @@ export default function RootLayout({
       "Three.js",
       "WebGL",
       "Développement Web",
-      "Développement Full-Stack",
+      "UX design",
     ],
   };
 

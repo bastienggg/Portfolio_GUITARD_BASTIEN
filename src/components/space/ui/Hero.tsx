@@ -24,12 +24,8 @@ export const Hero = forwardRef<HTMLButtonElement, HeroProps>(function Hero(
           <br />
           Guitard
         </h1>
-        <span className="hand">← dév full-stack &amp; créatif</span>
+        <span className="hand">← dév &amp; UX designer</span>
       </div>
-      <p>
-        Je conçois et développe des produits web, du temps réel à la VR, là où le code rencontre
-        le design. Chaque planète est un projet : approche-toi pour en lire l&apos;histoire.
-      </p>
       <div className="row">
         <button ref={exploreRef} className="btn" onClick={() => go(planetHref(projects[0]))}>
           Explorer →

@@ -2,6 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { projects } from "@/lib/projects";
+import { CAMERA_FOV } from "../sceneState";
 import { CameraRig } from "./CameraRig";
 import { DustBelt } from "./DustBelt";
 import { OverlaySync } from "./OverlaySync";
@@ -28,7 +29,7 @@ export function SpaceCanvas({ paused, onHover, onSelect }: SpaceCanvasProps) {
       flat
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true }}
-      camera={{ fov: 38, near: 0.1, far: 600, position: [0, 30, 52] }}
+      camera={{ fov: CAMERA_FOV, near: 0.1, far: 600, position: [0, 30, 52] }}
       style={{ position: "absolute", inset: 0, touchAction: "none" }}
     >
       <ambientLight intensity={0.62 * PI} />

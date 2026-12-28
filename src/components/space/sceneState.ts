@@ -24,7 +24,12 @@ export const planetWorld = Array.from({ length: projectCount }, () => new Vector
 export const overlayEls = {
   labels: [] as (HTMLElement | null)[],
   card: null as HTMLElement | null,
+  /** Emplacement du soleil sur l'écran d'intro */
+  introSun: null as HTMLElement | null,
 };
+
+/** Angle de vue vertical de la caméra (degrés) */
+export const CAMERA_FOV = 38;
 
 export const INK = "#141414";
 export const ORBITS = [7.5, 11.5, 15.5, 19.5, 24, 28, 32];

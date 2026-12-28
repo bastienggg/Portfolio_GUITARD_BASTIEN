@@ -3,7 +3,7 @@
  */
 export const profile = {
   name: "Bastien Guitard",
-  role: "Développeur Full-Stack",
+  role: "Développeur & UX designer",
   url: "https://bastienguitard.fr",
   email: "bastienguitard8@gmail.com",
   github: "https://github.com/bastienggg",
@@ -18,5 +18,5 @@ export const profile = {
     url: "https://www.ovhcloud.com",
   },
   /** Date de dernière mise à jour des pages légales */
-  legalUpdated: "2 novembre 2026",
+  legalUpdated: "28 décembre 2026",
 };

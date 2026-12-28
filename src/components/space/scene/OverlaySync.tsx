@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Vector3 } from "three";
 import { projects } from "@/lib/projects";
-import { overlayEls, planetWorld, sceneState } from "../sceneState";
+import { isMobileWidth, overlayEls, planetWorld, sceneState } from "../sceneState";
 
 const CARD_W = 260;
 
@@ -27,8 +27,11 @@ export function OverlaySync() {
       const y = (-v.y * 0.5 + 0.5) * h;
       const off = 14 + p.planet.size * 40;
       const lw = el.offsetWidth || 120;
-      const lx = x > w * 0.82 ? x - off - lw : x + off;
-      el.style.transform = `translate(${Math.round(lx)}px, ${Math.round(y - 14)}px)`;
+      // À côté de la planète ; dessous sur mobile ou près du bord droit
+      const below = isMobileWidth(w) || x + off + lw > w - 8;
+      const lx = below ? Math.max(8, Math.min(w - lw - 8, x - lw / 2)) : x + off;
+      const ly = below ? y + (isMobileWidth(w) ? 34 : off) : y - 14;
+      el.style.transform = `translate(${Math.round(lx)}px, ${Math.round(ly)}px)`;
       el.style.zIndex = String(Math.round((1 - v.z) * 1000));
 
       const card = overlayEls.card;

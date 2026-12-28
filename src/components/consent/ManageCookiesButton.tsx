@@ -12,7 +12,7 @@ export function ManageCookiesButton() {
 
   return (
     <p className="legal-consent">
-      <span className="mono">Statut actuel : {consent ? LABELS[consent] : "…"}</span>
+      <span>Statut actuel : {consent ? LABELS[consent] : "…"}</span>
       <button className="btn-ghost" onClick={() => setConsent("none")}>
         Gérer mes cookies
       </button>

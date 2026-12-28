@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { profile } from "@/data/profile";
 import { useBackgroundMusic } from "@/hooks/useBackgroundMusic";
 import { useSpaceNavigation } from "@/hooks/useSpaceNavigation";
+import { sfx } from "@/lib/sfx";
 import { getProjectIndex, planetHref, projects } from "@/lib/projects";
 import { MissionReport } from "./report/MissionReport";
 import { SpaceCanvas } from "./scene/SpaceCanvas";
@@ -18,6 +19,9 @@ import { ProjectList } from "./ui/ProjectList";
 import { TopBar } from "./ui/TopBar";
 
 const MUSIC_SRC = "/mysterious-futuristic-ambience-375832.mp3";
+
+/** Distance de défilement entre deux crans sonores dans un rapport */
+const REPORT_TICK_PX = 240;
 
 type Route = { kind: "system" } | { kind: "focus" | "report"; index: number };
 
@@ -70,13 +74,16 @@ export function SpaceShell({ children }: { children: ReactNode }) {
   sceneState.mode = mode;
 
   const setHover = useCallback((i: number) => {
+    if (i >= 0 && i !== sceneState.hovered) sfx.play("hover");
     sceneState.hovered = i;
     setHovered(i);
   }, []);
 
   const go = useCallback(
     (href: string) => {
-      if (href !== pathname) router.push(href, { scroll: false });
+      if (href === pathname) return;
+      sfx.play(href === "/" ? "back" : href.startsWith("/projets/") ? "open" : "whoosh");
+      router.push(href, { scroll: false });
     },
     [pathname, router]
   );
@@ -91,12 +98,21 @@ export function SpaceShell({ children }: { children: ReactNode }) {
 
   const leaveIntro = useCallback(
     (withSound: boolean) => {
-      if (withSound) music.start();
+      if (withSound) {
+        music.start();
+        sfx.setEnabled(true);
+        sfx.play("enter");
+      }
       setIntroGone(true);
       setTimeout(() => exploreRef.current?.focus({ preventScroll: true }), 700);
     },
     [music]
   );
+
+  const toggleSound = useCallback(() => {
+    sfx.setEnabled(!music.isPlaying);
+    music.toggle();
+  }, [music]);
 
   const toast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -111,6 +127,7 @@ export function SpaceShell({ children }: { children: ReactNode }) {
   const copyMail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
+      sfx.play("success");
       toast("Adresse copiée");
     } catch {
       toast(profile.email);
@@ -124,6 +141,25 @@ export function SpaceShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (view === "report") reportRef.current?.scrollTo({ top: 0 });
   }, [view, cur]);
+
+  // Petit cran sonore pendant le défilement d'un rapport
+  useEffect(() => {
+    const el = reportRef.current;
+    if (!el) return;
+    let last = el.scrollTop;
+    const onScroll = () => {
+      if (Math.abs(el.scrollTop - last) < REPORT_TICK_PX) return;
+      last = el.scrollTop;
+      if (sceneState.view === "report") sfx.play("tick");
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Clic : un son commun à tous les boutons et liens
+  const clickSound = (e: MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button, a")) sfx.play("click");
+  };
 
   // Focus sur ENTRER à l'arrivée
   useEffect(() => {
@@ -147,11 +183,11 @@ export function SpaceShell({ children }: { children: ReactNode }) {
   const selectPlanet = useCallback((i: number) => go(planetHref(projects[i])), [go]);
 
   return (
-    <div id="app" data-view={view} data-mode={mode}>
+    <div id="app" data-view={view} data-mode={mode} onClickCapture={clickSound}>
       <SpaceCanvas paused={view === "report"} onHover={setHover} onSelect={selectPlanet} />
       <PlanetOverlays hovered={hovered} onHover={setHover} go={go} />
 
-      <TopBar view={view} cur={cur} musicOn={music.isPlaying} onToggleMusic={music.toggle} go={go} />
+      <TopBar view={view} cur={cur} musicOn={music.isPlaying} onToggleMusic={toggleSound} go={go} />
 
       <Hero ref={exploreRef} go={go} onShowList={() => setMode("list")} onCopyMail={copyMail} />
       <span className="hint">scroll ou survole une planète ↓</span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { forwardRef } from "react";
 import { profile } from "@/data/profile";
 import { total } from "@/lib/projects";
+import { overlayEls } from "../sceneState";
 
 interface IntroScreenProps {
   gone: boolean;
@@ -23,18 +24,16 @@ export const IntroScreen = forwardRef<HTMLButtonElement, IntroScreenProps>(funct
       </div>
 
       <div className="intro-mid">
-        <div className="intro-orbits" aria-hidden="true">
-          <i style={{ width: "min(1300px,170vw)", height: "min(520px,70vw)" }} />
-          <i style={{ width: "min(980px,130vw)", height: "min(390px,52vw)" }} />
-          <i style={{ width: "min(660px,90vw)", height: "min(260px,36vw)" }} />
-          <b style={{ left: "calc(50% - 300px)", top: "42%", width: 26, height: 26, background: "#3D4BE0" }} />
-          <b style={{ left: "calc(50% + 380px)", top: "36%", width: 22, height: 22, background: "#D94A3D" }} />
-          <b style={{ left: "calc(50% - 520px)", top: "64%", width: 30, height: 30, background: "#2F7D4F" }} />
-          <b style={{ left: "calc(50% + 520px)", top: "70%", width: 34, height: 34, background: "#4F8FC0" }} />
-        </div>
         <h1>{profile.name}</h1>
-        <p className="role">Développeur full-stack &amp; créatif</p>
-        <div className="intro-sun" aria-hidden="true" />
+        <p className="role">{profile.role}</p>
+        {/* Place réservée au soleil : CameraRig cadre la vraie scène 3D dessus */}
+        <div
+          className="intro-sun"
+          aria-hidden="true"
+          ref={(el) => {
+            overlayEls.introSun = el;
+          }}
+        />
         <button ref={enterRef} className="enter" onClick={() => onEnter(true)} tabIndex={gone ? -1 : 0}>
           ENTRER
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -42,7 +41,7 @@ export const IntroScreen = forwardRef<HTMLButtonElement, IntroScreenProps>(funct
             <path d="M13 6l6 6-6 6" />
           </svg>
         </button>
-        <span className="enter-sub">Lance la musique</span>
+        <span className="enter-sub">Avec musique et effets sonores</span>
       </div>
 
       <div className="intro-foot">

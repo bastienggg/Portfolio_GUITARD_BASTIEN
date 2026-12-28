@@ -12,7 +12,7 @@ import {
   type Group,
 } from "three";
 import type { Project } from "@/types/project";
-import { INK, orbitRadius, planetRadius, planetWorld, sceneState } from "../sceneState";
+import { INK, isMobileWidth, orbitRadius, planetRadius, planetWorld, sceneState } from "../sceneState";
 import { GlbModel } from "./GlbModel";
 import { lowPolyGeometry, outlineGeometry, OUTLINE_SCALE } from "./lowPoly";
 
@@ -76,7 +76,7 @@ export function Planet({ project, index, onHover, onSelect }: PlanetProps) {
     [geo, outline, orbit]
   );
 
-  useFrame((_, delta) => {
+  useFrame(({ size: screen }, delta) => {
     const dt = Math.min(0.05, delta);
     const { view, hovered } = sceneState;
     if (view === "system" || view === "intro") {
@@ -89,7 +89,9 @@ export function Planet({ project, index, onHover, onSelect }: PlanetProps) {
     planetWorld[index].copy(h.position);
     b.rotation.y += dt * (0.25 + index * 0.04);
     b.rotation.x = 0.25;
-    scaleTarget.setScalar(hovered === index ? 1.22 : 1);
+    // Vue d'ensemble sur mobile : la caméra est loin, on grossit les planètes
+    const base = view === "system" && isMobileWidth(screen.width) ? 1.35 : 1;
+    scaleTarget.setScalar(base * (hovered === index ? 1.22 : 1));
     h.scale.lerp(scaleTarget, 0.15);
   });
 

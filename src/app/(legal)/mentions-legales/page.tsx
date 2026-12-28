@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function MentionsLegales() {
   return (
     <article>
-      <p className="mono legal-status">&gt; doc_legal · mis à jour le {profile.legalUpdated}</p>
       <h1>Mentions légales</h1>
+      <p className="legal-status">Mis à jour le {profile.legalUpdated}</p>
 
       <h2>Éditeur du site</h2>
       <p>
@@ -44,7 +44,8 @@ export default function MentionsLegales() {
       <p>
         Les projets présentés peuvent avoir été réalisés en équipe ou dans un cadre scolaire ; les
         marques et logos cités appartiennent à leurs propriétaires respectifs. La musique
-        d&apos;ambiance provient de Pixabay et est utilisée selon sa licence.
+        d&apos;ambiance provient de Pixabay et est utilisée selon sa licence. Les effets
+        sonores ont été créés pour ce site.
       </p>
 
       <h2>Liens externes</h2>

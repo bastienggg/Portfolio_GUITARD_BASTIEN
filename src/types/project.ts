@@ -1,6 +1,6 @@
 /**
  * Un projet = une planète dans la scène + une page « rapport de mission ».
- * Tous les champs viennent de src/data/projects.json.
+ * Tous les champs viennent de src/data/projects.json (du plus récent au plus ancien).
  */
 export interface Project {
   /** false = projet masqué partout (planète, liste, rapport, sitemap). Absent = affiché */
