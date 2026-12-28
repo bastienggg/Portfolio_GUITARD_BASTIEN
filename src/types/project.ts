@@ -29,7 +29,8 @@ export interface Project {
   team: string;
   year: string;
   stack: string[];
-  links: { demo: string; github: string };
+  /** study : étude de cas à télécharger (PDF dans public/), facultatif */
+  links: { demo: string; github: string; study?: string };
   /** Image/GIF de la fenêtre d'aperçu (vide = placeholder) */
   preview: string;
   /** Image de couverture du rapport (vide = placeholder) */
@@ -42,6 +43,9 @@ export interface Project {
   techChoices: { tech: string; why: string }[];
   challenge: { problem: string; solution: string };
   result: string;
+  /** Vide = le bloc « Ce que j'ai appris » est masqué */
   learned: string;
   gallery: string[];
+  /** Crédits des images, affichés sous la galerie (facultatif) */
+  credits?: string;
 }

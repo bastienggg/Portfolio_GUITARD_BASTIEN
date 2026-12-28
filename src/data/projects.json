@@ -1,87 +1,5 @@
 [
   {
-    "enabled": false,
-    "slug": "dot-txt",
-    "title": "Dot TXT",
-    "kind": "temps réel",
-    "status": "in-progress",
-    "planet": {
-      "color": "#3D4BE0",
-      "spot": "#F3EFE3",
-      "size": 1,
-      "ring": false,
-      "model": "/projects/dottxt2.glb"
-    },
-    "tagline": "Écrire à plusieurs sur la même note, sans jamais se marcher dessus,",
-    "taglineAccent": "en temps réel.",
-    "summary": "Une application inspirée de Google Docs : plusieurs personnes créent, modifient et organisent les mêmes notes simultanément, avec une synchronisation instantanée.",
-    "role": "[Dév full-stack]",
-    "context": "[Projet perso]",
-    "duration": "[X semaines]",
-    "team": "[Solo]",
-    "year": "[2025]",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "React",
-      "Pinia",
-      "Socket.io",
-      "Node.js",
-      "Docker"
-    ],
-    "links": {
-      "demo": "https://dot-txt.fr",
-      "github": "https://github.com/bastienggg/Dot_TXT"
-    },
-    "preview": "/projects/dottxt.png",
-    "cover": "/projects/dottxt.png",
-    "intro": "Une application de prise de notes collaborative inspirée de Google Docs. [Le cadre du projet et pourquoi tu l'as lancé.]",
-    "tasks": [
-      "[Architecture temps réel avec Socket.io]",
-      "[Interface de l'éditeur en Next.js]",
-      "[Conteneurisation avec Docker]"
-    ],
-    "goal": "[Synchroniser des modifications simultanées sans perte ni conflit.]",
-    "features": [
-      {
-        "title": "Édition simultanée",
-        "text": "Plusieurs utilisateurs écrivent dans la même note.",
-        "image": ""
-      },
-      {
-        "title": "Synchro instantanée",
-        "text": "Les changements arrivent sans rechargement.",
-        "image": ""
-      },
-      {
-        "title": "Organisation",
-        "text": "Créer, ranger et retrouver ses notes.",
-        "image": ""
-      }
-    ],
-    "techChoices": [
-      {
-        "tech": "Socket.io",
-        "why": "[Pourquoi ce choix]"
-      },
-      {
-        "tech": "Next.js",
-        "why": "[Pourquoi ce choix]"
-      },
-      {
-        "tech": "Docker",
-        "why": "[Pourquoi ce choix]"
-      }
-    ],
-    "challenge": {
-      "problem": "[Deux personnes modifient la même ligne au même moment.]",
-      "solution": "[Comment tu l'as résolu, en 2–3 phrases.]"
-    },
-    "result": "[Où en est le projet, ce qui fonctionne.]",
-    "learned": "[Ton apprentissage principal, et ce que tu ferais différemment.]",
-    "gallery": ["", "", ""]
-  },
-  {
     "enabled": true,
     "slug": "trois-fois-rien",
     "title": "Trois Fois Rien",
@@ -92,7 +10,7 @@
       "spot": "#9E2F26",
       "size": 0.82,
       "ring": false,
-      "model": "/projects/troisfoisrien/tfr.glb"
+      "model": "/projects/planetes/trois-fois-rien.glb"
     },
     "tagline": "Le site d'un collectif de ",
     "taglineAccent": "scénographes et designers",
@@ -179,144 +97,103 @@
     ]
   },
   {
-    "enabled": false,
-    "slug": "habitz",
-    "title": "Ha'Bitz",
-    "kind": "app habitudes",
+    "enabled": true,
+    "slug": "polictics",
+    "title": "Polictic’s",
+    "kind": "jeu web",
     "status": "in-progress",
     "planet": {
-      "color": "#2F7D4F",
-      "spot": "#A7D7A0",
-      "size": 1.12,
+      "color": "#5B34C4",
+      "spot": "#41219A",
+      "size": 1,
       "ring": false,
-      "model": "/projects/HabitTracker4.glb"
+      "model": "/projects/planetes/polictics.glb"
     },
-    "tagline": "Définir, suivre et analyser ses habitudes",
-    "taglineAccent": "pour tenir dans la durée.",
-    "summary": "Une application de suivi des habitudes : rappels, statistiques et graphiques pour aider les utilisateurs à rester motivés et à atteindre leurs objectifs.",
-    "role": "[Dév full-stack]",
-    "context": "[…]",
-    "duration": "[X semaines]",
-    "team": "[…]",
-    "year": "[2025]",
-    "stack": ["Next.js", "TypeScript", "React", "NeonDB", "Prisma"],
+    "tagline": "La politique à collectionner,",
+    "taglineAccent": "booster après booster",
+    "summary": "Un jeu de cartes à collectionner sur les personnalités politiques, pour les 15 ans et plus. Une étude UX complète l’accompagne : parcours, système de design, accessibilité et mesures avant/après.",
+    "role": "UX/UI design + Dev full-stack",
+    "context": "Projet perso",
+    "duration": "1 mois",
+    "team": "Solo",
+    "year": "2026",
+    "stack": [
+      "Figma",
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Prisma",
+      "Docker"
+    ],
     "links": {
-      "demo": "https://habit-tracker-beige-psi.vercel.app/",
-      "github": "https://github.com/bastienggg/Habit_Tracker"
+      "demo": "https://politics.bastienguitard.fr",
+      "github": "",
+      "study": "/projects/polictics/etude-ux.pdf"
     },
-    "preview": "/projects/habittracker.png",
-    "cover": "/projects/habittracker.png",
-    "intro": "Une app pour définir, suivre et analyser ses habitudes quotidiennes. [Le cadre et pourquoi.]",
-    "tasks": ["[Tâche 1]", "[Tâche 2]", "[Tâche 3]"],
-    "goal": "[L'objectif en une phrase.]",
+    "preview": "/projects/polictics/cover.png",
+    "cover": "/projects/polictics/cover.png",
+    "intro": "Comment donner envie de découvrir des figures politiques sans faire un cours, et sans prendre parti ? J’ai mené ce projet personnel seul, des parcours et des 46 écrans dessinés dans Figma jusqu’au jeu en ligne. J’ai ensuite évalué mon propre travail : heuristiques, accessibilité, petits écrans, pannes réseau.",
+    "tasks": [
+      "Parcours, architecture et 46 écrans dessinés dans Figma",
+      "Système de design partagé entre les maquettes et le code",
+      "Évaluation heuristique et audit d’accessibilité de 21 écrans",
+      "Corrections mesurées avant/après, puis développement et mise en ligne"
+    ],
+    "goal": "Faire découvrir les personnalités politiques par le plaisir de collectionner, sans prendre parti.",
     "features": [
       {
-        "title": "Rappels",
-        "text": "[Une phrase.]",
-        "image": ""
+        "title": "Un geste qui se comprend seul",
+        "text": "On déchire l’enveloppe du doigt, guidé par une main animée. Un bouton remplace le geste pour ceux qui ne peuvent pas glisser.",
+        "image": "/projects/polictics/feature-1.png"
       },
       {
-        "title": "Statistiques",
-        "text": "[Une phrase.]",
-        "image": ""
+        "title": "Une progression visible",
+        "text": "Chaque carte obtenue allume un siège de l’hémicycle, à la couleur de son bord. On voit d’un coup d’œil ce qu’il reste à trouver.",
+        "image": "/projects/polictics/feature-2.png"
       },
       {
-        "title": "Graphiques",
-        "text": "[Une phrase.]",
-        "image": ""
+        "title": "Un marché qui aide à décider",
+        "text": "Cote sur 7 jours, prix conseillé, frais et solde restant : le joueur sait ce qu’il gagne ou dépense avant de confirmer.",
+        "image": "/projects/polictics/feature-3.png"
+      },
+      {
+        "title": "Pensé pour les petits écrans",
+        "text": "À 320 px, les cartes se chevauchaient et le bouton principal était caché. J’ai revu les tailles et les zones tactiles.",
+        "image": "/projects/polictics/feature-4.png"
       }
     ],
     "techChoices": [
+      {
+        "tech": "Figma",
+        "why": "Écrans vides, erreurs et mode hors ligne dessinés avant de coder, avec des composants et des couleurs nommés."
+      },
+      {
+        "tech": "Tailwind CSS",
+        "why": "Couleurs et styles de texte portent les mêmes noms que dans Figma : une correction s’applique à tout le jeu."
+      },
       {
         "tech": "Next.js",
-        "why": "[Pourquoi]"
+        "why": "L’interface et le serveur dans un seul projet : j’ai pu passer vite d’un constat UX à une correction en ligne."
       },
       {
-        "tech": "Prisma",
-        "why": "[Pourquoi]"
-      },
-      {
-        "tech": "NeonDB",
-        "why": "[Pourquoi]"
+        "tech": "axe-core + Playwright",
+        "why": "Un test automatique refait l’audit d’accessibilité sur 12 écrans et signale tout retour en arrière."
       }
     ],
     "challenge": {
-      "problem": "[Le défi principal.]",
-      "solution": "[La solution.]"
+      "problem": "Déchirer l’enveloppe est le cœur du jeu, mais le geste ne marchait pas pour tous. À la souris, le navigateur l’interrompait. Sans réseau, le joueur tombait sur une page d’erreur en anglais. Rien de cela ne se voyait sur les maquettes.",
+      "solution": "J’ai rejoué le parcours au doigt, à la souris, au clavier et sans réseau. Le geste tient maintenant partout, un bouton peut le remplacer et une panne affiche un message clair. Des tests automatiques vérifient ces cas."
     },
-    "result": "[Le résultat.]",
-    "learned": "[L'apprentissage.]",
-    "gallery": ["", "", ""]
-  },
-  {
-    "enabled": false,
-    "slug": "let-him-quizz",
-    "title": "Let Him Quizz",
-    "kind": "jeu VR",
-    "status": "completed",
-    "planet": {
-      "color": "#4F8FC0",
-      "spot": "#F3EFE3",
-      "size": 1.3,
-      "ring": true,
-      "model": "/projects/lethimquizz.glb"
-    },
-    "tagline": "Apprendre l'anglais comme sur un plateau télé,",
-    "taglineAccent": "en réalité virtuelle.",
-    "summary": "Un jeu 3D immersif jouable en VR pour apprendre l'anglais à travers une suite de mini-jeux, inspiré des jeux télé comme Questions pour un champion.",
-    "role": "[…]",
-    "context": "[Projet école]",
-    "duration": "[X semaines]",
-    "team": "[…]",
-    "year": "[2024]",
-    "stack": ["Three.js", "A-Frame", "WebGL", "JavaScript", "HTML", "CSS"],
-    "links": {
-      "demo": "https://lethimquiz.bastienguitard.fr",
-      "github": "https://github.com/bastienggg/Let_him_quizz"
-    },
-    "preview": "/projects/lethimquizz.png",
-    "cover": "/projects/lethimquizz.png",
-    "intro": "Un jeu VR inspiré des jeux télé pour apprendre l'anglais. [Le cadre et pourquoi.]",
-    "tasks": ["[Tâche 1]", "[Tâche 2]", "[Tâche 3]"],
-    "goal": "[L'objectif en une phrase.]",
-    "features": [
-      {
-        "title": "Mini-jeux",
-        "text": "[Une phrase.]",
-        "image": ""
-      },
-      {
-        "title": "Plateau VR",
-        "text": "[Une phrase.]",
-        "image": ""
-      },
-      {
-        "title": "Progression",
-        "text": "[Une phrase.]",
-        "image": ""
-      }
+    "result": "Jeu en ligne et gratuit. 21 écrans sur 21 sans défaut d’accessibilité détecté, contre 16 avant. Tests utilisateurs à venir.",
+    "learned": "",
+    "gallery": [
+      "/projects/polictics/gallery-1.png",
+      "/projects/polictics/gallery-2.png",
+      "/projects/polictics/gallery-3.png"
     ],
-    "techChoices": [
-      {
-        "tech": "A-Frame",
-        "why": "[Pourquoi]"
-      },
-      {
-        "tech": "Three.js",
-        "why": "[Pourquoi]"
-      },
-      {
-        "tech": "WebGL",
-        "why": "[Pourquoi]"
-      }
-    ],
-    "challenge": {
-      "problem": "[Le défi principal.]",
-      "solution": "[La solution.]"
-    },
-    "result": "Jeu terminé. [Retours, contexte de présentation.]",
-    "learned": "[L'apprentissage.]",
-    "gallery": ["", "", ""]
+    "credits": "Photos : Wikimedia Commons, auteurs et licences crédités dans le jeu. Comptes, prix et ventes fictifs."
   },
   {
     "enabled": false,
@@ -329,7 +206,7 @@
       "spot": "#141414",
       "size": 1,
       "ring": false,
-      "model": "/projects/zippy2.glb"
+      "model": "/projects/planetes/zippy-the-mouse.glb"
     },
     "tagline": "Une petite souris contre les malwares",
     "taglineAccent": "pour sensibiliser à la pollution numérique.",
@@ -390,6 +267,88 @@
     },
     "result": "Jeu terminé et jouable en ligne. [Retours.]",
     "learned": "[L'apprentissage.]",
+    "gallery": ["", "", ""]
+  },
+  {
+    "enabled": false,
+    "slug": "dot-txt",
+    "title": "Dot TXT",
+    "kind": "temps réel",
+    "status": "in-progress",
+    "planet": {
+      "color": "#3D4BE0",
+      "spot": "#F3EFE3",
+      "size": 1,
+      "ring": false,
+      "model": "/projects/planetes/dot-txt.glb"
+    },
+    "tagline": "Écrire à plusieurs sur la même note, sans jamais se marcher dessus,",
+    "taglineAccent": "en temps réel.",
+    "summary": "Une application inspirée de Google Docs : plusieurs personnes créent, modifient et organisent les mêmes notes simultanément, avec une synchronisation instantanée.",
+    "role": "[Dév full-stack]",
+    "context": "[Projet perso]",
+    "duration": "[X semaines]",
+    "team": "[Solo]",
+    "year": "[2025]",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Pinia",
+      "Socket.io",
+      "Node.js",
+      "Docker"
+    ],
+    "links": {
+      "demo": "https://dot-txt.fr",
+      "github": "https://github.com/bastienggg/Dot_TXT"
+    },
+    "preview": "/projects/dottxt.png",
+    "cover": "/projects/dottxt.png",
+    "intro": "Une application de prise de notes collaborative inspirée de Google Docs. [Le cadre du projet et pourquoi tu l'as lancé.]",
+    "tasks": [
+      "[Architecture temps réel avec Socket.io]",
+      "[Interface de l'éditeur en Next.js]",
+      "[Conteneurisation avec Docker]"
+    ],
+    "goal": "[Synchroniser des modifications simultanées sans perte ni conflit.]",
+    "features": [
+      {
+        "title": "Édition simultanée",
+        "text": "Plusieurs utilisateurs écrivent dans la même note.",
+        "image": ""
+      },
+      {
+        "title": "Synchro instantanée",
+        "text": "Les changements arrivent sans rechargement.",
+        "image": ""
+      },
+      {
+        "title": "Organisation",
+        "text": "Créer, ranger et retrouver ses notes.",
+        "image": ""
+      }
+    ],
+    "techChoices": [
+      {
+        "tech": "Socket.io",
+        "why": "[Pourquoi ce choix]"
+      },
+      {
+        "tech": "Next.js",
+        "why": "[Pourquoi ce choix]"
+      },
+      {
+        "tech": "Docker",
+        "why": "[Pourquoi ce choix]"
+      }
+    ],
+    "challenge": {
+      "problem": "[Deux personnes modifient la même ligne au même moment.]",
+      "solution": "[Comment tu l'as résolu, en 2–3 phrases.]"
+    },
+    "result": "[Où en est le projet, ce qui fonctionne.]",
+    "learned": "[Ton apprentissage principal, et ce que tu ferais différemment.]",
     "gallery": ["", "", ""]
   }
 ]

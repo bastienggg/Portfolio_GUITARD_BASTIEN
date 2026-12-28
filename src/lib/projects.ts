@@ -20,5 +20,9 @@ export const getProjectBySlug = (slug: string) =>
 export const statusLabel = (p: Project) =>
   p.status === "completed" ? "Terminé" : "En cours";
 
+/** Longueur du mot le plus long : le CSS réduit le titre pour ne pas le couper (--len) */
+export const longestWord = (p: Project) =>
+  Math.max(...p.title.split(/\s+/).map((w) => w.length));
+
 export const planetHref = (p: Project) => `/planete/${p.slug}`;
 export const reportHref = (p: Project) => `/projets/${p.slug}`;

@@ -25,7 +25,7 @@ export function OverlaySync() {
       v.copy(planetWorld[i]).project(camera);
       const x = (v.x * 0.5 + 0.5) * w;
       const y = (-v.y * 0.5 + 0.5) * h;
-      const off = 14 + p.planet.size * 22;
+      const off = 14 + p.planet.size * 40;
       const lw = el.offsetWidth || 120;
       const lx = x > w * 0.82 ? x - off - lw : x + off;
       el.style.transform = `translate(${Math.round(lx)}px, ${Math.round(y - 14)}px)`;

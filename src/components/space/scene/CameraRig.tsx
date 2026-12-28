@@ -44,7 +44,8 @@ export function CameraRig() {
     if (view === "focus" || view === "report") {
       const wp = planetWorld[cur];
       const outward = cam.tmp.copy(wp).setY(0).normalize();
-      const dist = 5.2 + planetRadius(projects[cur].planet.size) * 3.2;
+      // Sur mobile la scène est plus petite : on recule pour garder les satellites visibles
+      const dist = (5.2 + planetRadius(projects[cur].planet.size) * 3.2) * (mobile ? 1.45 : 1);
       cam.tPos.copy(wp).addScaledVector(outward, dist);
       cam.tPos.y += dist * 0.35;
       cam.tLook.copy(wp);

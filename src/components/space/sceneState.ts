@@ -35,6 +35,6 @@ export const orbitRadius = (i: number) =>
 /** Rayon de la dernière orbite utilisée (sert au cadrage et à la ceinture) */
 export const outerOrbit = ORBITS[Math.min(projectCount, ORBITS.length) - 1];
 
-export const planetRadius = (size: number) => 0.95 * size;
+export const planetRadius = (size: number) => 1.25 * size;
 
 export const isMobileWidth = (w: number) => w <= 900;

@@ -1,6 +1,7 @@
 "use client";
 
-import { pad, projects, reportHref, total } from "@/lib/projects";
+import type { CSSProperties } from "react";
+import { longestWord, pad, projects, reportHref, total } from "@/lib/projects";
 import { LinkButton, Placeholder, StatusPill, WinDots } from "./bits";
 
 interface FocusPanelProps {
@@ -22,7 +23,7 @@ export function FocusPanel({ cur, go }: FocusPanelProps) {
           <StatusPill project={p} />
         </div>
         <div className="titles">
-          <h2>{p.title}</h2>
+          <h2 style={{ "--len": longestWord(p) } as CSSProperties}>{p.title}</h2>
           <p className="tag">
             {p.tagline} <em>{p.taglineAccent}</em>
           </p>

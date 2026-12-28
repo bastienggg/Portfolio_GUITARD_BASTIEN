@@ -1,7 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { pad, planetHref, projects, reportHref, statusLabel, total, wrapIndex } from "@/lib/projects";
+import { longestWord, pad, planetHref, projects, reportHref, statusLabel, total, wrapIndex } from "@/lib/projects";
 import { LinkButton, Placeholder, StatusDot, WinDots } from "../ui/bits";
 import { ReportPlanet } from "./ReportPlanet";
 
@@ -71,7 +72,7 @@ export function MissionReport({ index, active, go }: MissionReportProps) {
               {statusLabel(p)}
             </span>
           </div>
-          <h1>{p.title}</h1>
+          <h1 style={{ "--len": longestWord(p) } as CSSProperties}>{p.title}</h1>
           <p className="tag">
             {p.tagline} <em>{p.taglineAccent}</em>
           </p>
@@ -172,10 +173,12 @@ export function MissionReport({ index, active, go }: MissionReportProps) {
                 <span className="label">Résultat</span>
                 <p>{p.result}</p>
               </div>
-              <div className="sun">
-                <span className="label">Ce que j&apos;ai appris</span>
-                <p>{p.learned}</p>
-              </div>
+              {p.learned && (
+                <div className="sun">
+                  <span className="label">Ce que j&apos;ai appris</span>
+                  <p>{p.learned}</p>
+                </div>
+              )}
             </div>
           </section>
         </div>
@@ -206,6 +209,7 @@ export function MissionReport({ index, active, go }: MissionReportProps) {
           <div className="acts">
             <LinkButton url={p.links.demo} label="Démo" primary offLabel="Démo bientôt" />
             <LinkButton url={p.links.github} label="GitHub" offLabel="Code privé" />
+            {p.links.study && <LinkButton url={p.links.study} label="Étude UX (PDF)" offLabel="" />}
           </div>
         </aside>
       </div>
@@ -217,6 +221,7 @@ export function MissionReport({ index, active, go }: MissionReportProps) {
             <Placeholder key={k} src={g} alt={k === 0 ? "Image principale" : `Image ${k + 1}`} />
           ))}
         </div>
+        {p.credits && <p className="credits">{p.credits}</p>}
       </section>
 
       <button className="r-next" onClick={() => go(reportHref(nx))}>

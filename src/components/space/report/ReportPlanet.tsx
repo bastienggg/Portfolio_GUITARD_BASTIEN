@@ -14,7 +14,7 @@ function Spinning({ url }: { url: string }) {
   });
   return (
     <group ref={ref} rotation={[0.25, 0, 0]}>
-      <GlbModel url={url} radius={1} />
+      <GlbModel url={url} radius={0.72} />
     </group>
   );
 }
